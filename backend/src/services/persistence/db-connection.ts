@@ -1,4 +1,5 @@
-import { PrismaClient } from '@prisma/client';
+import { PrismaClient } from '../../generated/prisma/client';
+import { PrismaPg } from '@prisma/adapter-pg';
 
 /**
  * Singleton class to manage database connection
@@ -21,13 +22,9 @@ class DbConnectionManager {
     
     try {
       console.log('Initializing database connection...');
-      this.prisma = new PrismaClient({
-        datasources: {
-          db: {
-            url: databaseUrl
-          }
-        }
-      });
+      // pg has no connect timeout by default; Prisma 5 used 5 s
+      const adapter = new PrismaPg({ connectionString: databaseUrl, connectionTimeoutMillis: 5000 });
+      this.prisma = new PrismaClient({ adapter });
       
       // Test connection
       await this.prisma.$connect();

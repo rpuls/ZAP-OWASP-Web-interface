@@ -63,7 +63,7 @@ export function ScheduleRunnerStatus() {
   if (statusError) {
     return (
       <Paper p="md" withBorder>
-        <Text color="red">Error loading runner status</Text>
+        <Text c="red">Error loading runner status</Text>
       </Paper>
     );
   }
@@ -118,7 +118,7 @@ export function ScheduleRunnerStatus() {
         )}
         
         {triggerError && (
-          <Text size="sm" color="red">
+          <Text size="sm" c="red">
             {triggerError}
           </Text>
         )}

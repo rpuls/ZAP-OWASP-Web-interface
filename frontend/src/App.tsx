@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { MantineProvider, createTheme, Group, Stack, Text, Anchor, Tabs, rem } from '@mantine/core';
+import { MantineProvider, createTheme, Group, Tabs, rem } from '@mantine/core';
 import { ScanForm } from './components/ScanForm';
 import { ScanHistoryTable } from './components/ScanHistoryTable';
 import { ScheduleList } from './components/ScheduleList';
@@ -7,11 +7,12 @@ import { useQuery } from '@tanstack/react-query';
 import { getScanHistory, getScheduleRunnerStatus } from './services/api';
 import '@mantine/core/styles.css';
 import zapLogo from './assets/ZAP-logo.png';
-import funkytonLogo from './assets/funkyton-logo.png';
 
 const theme = createTheme({
   primaryColor: 'blue',
   fontFamily: 'system-ui, -apple-system, sans-serif',
+  // Mantine 9 changed the default radius to md; keep the original look
+  defaultRadius: 'sm',
 });
 
 // Standard width for most UI components

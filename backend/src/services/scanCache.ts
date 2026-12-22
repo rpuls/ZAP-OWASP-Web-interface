@@ -1,5 +1,5 @@
-import { v4 as uuidv4 } from 'uuid';
-import { Scan } from '@prisma/client';
+import { randomUUID } from 'crypto';
+import { Scan } from '../generated/prisma/client';
 
 export type ScanStatus = 'pending' | 'pinging-target' | 'spider-scanning' | 'active-scanning' | 'completed' | 'failed';
 
@@ -54,7 +54,7 @@ class ScanCacheService {
 
   createScan(url: string): Scan {
     const scanData: Scan = {
-      uuid: uuidv4(),
+      uuid: randomUUID(),
       url,
       startedAt: new Date(),
       completedAt: null,

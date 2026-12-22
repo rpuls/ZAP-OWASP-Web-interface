@@ -12,10 +12,10 @@ import { scheduleRunnerService } from './services/scheduleRunnerService';
 import { scanHeartbeatMonitor } from './services/scanHeartbeatMonitorService';
 
 // Load .env from root directory
-dotenv.config({ path: path.join(__dirname, '../../.env') });
+dotenv.config({ path: path.join(__dirname, '../../.env'), quiet: true });
 
-// Debug: Log the DATABASE_URL
-console.log('DATABASE_URL from env:', process.env.DATABASE_URL);
+// Log only whether a database is configured: the URL contains the password
+console.log('DATABASE_URL is', process.env.DATABASE_URL ? 'set' : 'not set');
 
 // Initialize database connection
 (async () => {

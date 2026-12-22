@@ -1,21 +1,21 @@
 {
-    "name":  "zap-owasp-web-interface",
-    "description":  "Web Interface for zaproxy OWASP scanner",
-    "author":  "Rasmus Puls",
-    "version":  "1.0.0",
-    "private":  true,
-    "packageManager":  "pnpm@9.15.1",
-    "engines":  {
-                    "node":  "^20.19.0 || >=22.12.0"
-                },
-    "scripts":  {
-                    "dev":  "pnpm -r run dev",
-                    "local":  "node scripts/local-dev.mjs",
-                    "zap:start":  "node scripts/zap-start.mjs",
-                    "zap:stop":  "node scripts/zap-stop.mjs",
-                    "build":  "pnpm run build:frontend \u0026\u0026 pnpm run build:backend",
-                    "build:frontend":  "pnpm --filter frontend run build",
-                    "build:backend":  "pnpm --filter backend run build",
-                    "start":  "node backend/dist/server.js"
-                }
+  "name": "zap-owasp-web-interface",
+  "description": "Web Interface for zaproxy OWASP scanner",
+  "author": "Rasmus Puls",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm -r run dev",
+    "local": "node scripts/local-dev.mjs",
+    "zap:start": "node scripts/zap-start.mjs",
+    "zap:stop": "node scripts/zap-stop.mjs",
+    "build": "pnpm run build:frontend && pnpm run build:backend",
+    "build:frontend": "pnpm --filter frontend run build",
+    "build:backend": "pnpm --filter backend run build",
+    "start": "node backend/dist/server.js"
+  }
 }

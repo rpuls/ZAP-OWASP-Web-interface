@@ -47,3 +47,6 @@ coverage
 # Misc
 .DS_Store
 Thumbs.db
+
+# Generated Prisma client
+backend/src/generated/

@@ -1,4 +1,4 @@
-import { PrismaClient, Schedule } from '@prisma/client';
+import { PrismaClient, Schedule } from '../generated/prisma/client';
 import { dbConnection } from './persistence/db-connection';
 import { scanService } from './scanService';
 

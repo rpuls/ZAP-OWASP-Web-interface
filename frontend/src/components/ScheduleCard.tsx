@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Card, Text, Group, Badge, ActionIcon, Menu, Stack, Button } from '@mantine/core';
+import { Card, Text, Group, Badge, ActionIcon, Menu, Stack } from '@mantine/core';
 import { IconDots, IconEdit, IconTrash, IconPlayerPause, IconPlayerPlay } from '@tabler/icons-react';
 import { Schedule } from '../services/api';
 import { formatDate, formatTime } from '../utils/dateUtils';

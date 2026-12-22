@@ -5,10 +5,10 @@ import dotenv from 'dotenv';
 
 // Load environment variables from root .env file
 const rootEnvPath = path.resolve(__dirname, '../../.env');
-dotenv.config({ path: rootEnvPath });
+dotenv.config({ path: rootEnvPath, quiet: true });
 
-// Debug: Log the DATABASE_URL
-console.log('DATABASE_URL from post-build:', process.env.DATABASE_URL);
+// Log only whether a database is configured: the URL contains the password
+console.log('DATABASE_URL is', process.env.DATABASE_URL ? 'set' : 'not set');
 
 const copyDir = (src: string, dest: string) => {
   // Create destination directory
@@ -61,17 +61,15 @@ if (process.env.DATABASE_URL) {
     console.log('Testing database connection...');
     
     try {
-      // Generate Prisma client
-      console.log('Generating Prisma client...');
-      execSync('npx prisma generate', { stdio: 'inherit' });
-      
+      // The build script has already run `prisma generate`, and `pnpm run`
+      // puts node_modules/.bin on PATH, so no npx is needed here.
       // Push schema to database
       console.log('Pushing schema to database...');
-      execSync('npx prisma db push --accept-data-loss', { stdio: 'inherit' });
-      
+      execSync('prisma db push --accept-data-loss', { stdio: 'inherit' });
+
       // Verify database connection
       console.log('Verifying database connection...');
-      execSync('npx prisma db push', { stdio: 'inherit' });
+      execSync('prisma db push', { stdio: 'inherit' });
       
       console.log('✓ Database initialized successfully');
     } catch (dbError) {

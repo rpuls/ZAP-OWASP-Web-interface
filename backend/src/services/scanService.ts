@@ -1,4 +1,4 @@
-import { PrismaClient, Scan } from '@prisma/client';
+import { PrismaClient, Scan } from '../generated/prisma/client';
 import { scanCache, ScanStatus, ScanSummary, IN_PROGRESS_STATUSES } from './scanCache';
 import { dbConnection } from './persistence/db-connection';
 import { zapService } from './zapService';

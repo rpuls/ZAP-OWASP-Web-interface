@@ -241,7 +241,7 @@ export function ScanForm() {
           </Button>
 
           {error && (
-            <Text color="red" fw={500}>
+            <Text c="red" fw={500}>
               {error}
             </Text>
           )}
@@ -250,7 +250,7 @@ export function ScanForm() {
             <>
               {scanStatus.error || isStalled ? (
                 <>
-                  <Text color="red" fw={500}>
+                  <Text c="red" fw={500}>
                     {scanStatus.error ? scanStatus.error : 
                       "The scan is taking longer than usual."}
                   </Text>
@@ -273,7 +273,7 @@ export function ScanForm() {
                   />
                   {scanStatus.status === 'completed' && !scanStatus.error && (
                     <>
-                      <Text color="green" fw={500}>
+                      <Text c="green" fw={500}>
                         Scan Complete!
                       </Text>
                       {alerts && alerts.length > 0 && uuid && (

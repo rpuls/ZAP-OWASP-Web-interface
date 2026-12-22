@@ -127,7 +127,7 @@ export function ScanHistoryTable() {
   if (isError) {
     return (
       <Paper p="md" withBorder>
-        <Text color="red">Failed to load scan history. Please try again later.</Text>
+        <Text c="red">Failed to load scan history. Please try again later.</Text>
       </Paper>
     );
   }
@@ -187,7 +187,7 @@ export function ScanHistoryTable() {
                 {expandedRows.has(scan.uuid) && (
                   <Table.Tr>
                     <Table.Td colSpan={5} p={0}>
-                      <Collapse in={expandedRows.has(scan.uuid)}>
+                      <Collapse expanded={expandedRows.has(scan.uuid)}>
                         <Paper p="md" withBorder m="xs">
                           <Stack gap="sm">
                             <Group justify="space-between">

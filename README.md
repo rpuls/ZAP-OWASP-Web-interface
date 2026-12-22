@@ -41,7 +41,7 @@ Use one-click deploy template:
 
 [![Deploy on Railway](https://railway.app/button.svg)](https://railway.com/template/dCh187?referralCode=-Yg50p)
 
-This template automatically launches the required [ZAP docker container](https://hub.docker.com/r/zaproxy/zap-weekly), then builds the web interface and connect it to the API, so you don't have to do anything. But, note that the ZAP service is memory-intensive - ensure your deployment environment has sufficient resources (minimum 2GB RAM) for reliable scanning, but for larger scans more memory might be required.
+This template automatically launches the required [ZAP docker container](https://hub.docker.com/r/zaproxy/zap-stable), then builds the web interface and connect it to the API, so you don't have to do anything. But, note that the ZAP service is memory-intensive - ensure your deployment environment has sufficient resources (minimum 2GB RAM) for reliable scanning, but for larger scans more memory might be required.
 
 
 ### Local Setup
@@ -70,7 +70,7 @@ Optional helper commands:
 
 ### Preconfigured Features & Integrations
 
-- **Simple React frontend with Mantine UI components**
+- **Simple React 19 frontend with Mantine 9 UI components**
 - **Two-phase security scanning**:
   - Spider scan to map the application
   - Active scan to find vulnerabilities
@@ -89,9 +89,9 @@ Optional helper commands:
 
 #### Requirements
 
-- Node.js >= v18.0.0
-- pnpm >= v8.0.0
-- A running [ZAP OWASP Docker instance](https://hub.docker.com/r/zaproxy/zap-weekly)
+- Node.js 24 LTS (see `.nvmrc`; 22.18+ and 26 also work)
+- pnpm 12 (the version in `packageManager`; run `corepack enable` to use it)
+- A running [ZAP OWASP Docker instance](https://hub.docker.com/r/zaproxy/zap-stable)
 
 #### Commands
 
@@ -141,7 +141,7 @@ The application supports optional PostgreSQL database integration:
 
 #### Prisma ORM
 
-This project uses Prisma ORM for database operations:
+This project uses Prisma ORM 7 (with the `pg` driver adapter) for database operations:
 
 - **Automatic Client Generation**: The Prisma client is automatically generated during the build process
 - **Schema-First Approach**: The database schema is defined in `backend/prisma/schema.prisma`

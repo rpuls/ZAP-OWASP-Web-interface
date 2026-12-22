@@ -1,3 +1,14 @@
 packages:
   - 'frontend'
   - 'backend'
+
+nodeLinker: hoisted
+shamefullyHoist: true
+strictPeerDependencies: false
+autoInstallPeers: true
+enablePrePostScripts: true
+
+allowBuilds:
+  prisma: true
+  '@prisma/engines': true
+  esbuild: true

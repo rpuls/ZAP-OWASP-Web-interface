@@ -1,3 +1,4 @@
+import dayjs from 'dayjs';
 import { useState } from 'react';
 import { 
   TextInput, 
@@ -115,7 +116,8 @@ export function ScheduleForm({
             label="Start Time"
             description="When should the first scan start"
             value={startTime}
-            onChange={(date: Date | null) => date && setStartTime(date)}
+            // Mantine 8+ passes a local 'YYYY-MM-DD HH:mm:ss' string
+            onChange={(value) => value && setStartTime(dayjs(value).toDate())}
             disabled={isSubmitting}
           />
           
@@ -145,7 +147,7 @@ export function ScheduleForm({
           {error && (
             <>
               <Divider />
-              <Text color="red">{error}</Text>
+              <Text c="red">{error}</Text>
             </>
           )}
           
