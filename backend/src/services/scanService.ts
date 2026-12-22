@@ -402,7 +402,20 @@ class ScanService {
 
   async startFullScan(url: string): Promise<Scan> {
     const scan = await this.createScan(url);
-    this.processFullScan(scan);
+    // Runs in the background. Without this catch, any ZAP error (still
+    // booting, out of memory, unreachable) was an unhandled rejection that
+    // crashed the whole server.
+    this.processFullScan(scan).catch(async (error) => {
+      console.error(`Scan ${scan.uuid} failed:`, error);
+      try {
+        await this.updateScan(scan.uuid, {
+          status: 'failed',
+          error: 'The ZAP scanner could not be reached or stopped responding. Check that the ZAP service is running and has at least 2GB of RAM, then try again.'
+        });
+      } catch (updateError) {
+        console.error(`Could not mark scan ${scan.uuid} as failed:`, updateError);
+      }
+    });
     return scan;
   }
 
